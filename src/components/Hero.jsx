@@ -1,7 +1,7 @@
 import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { PROFILE, PROOF } from '../data/content';
-import { Txt } from './Atoms';
+import { CvLink, Txt } from './Atoms';
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -20,7 +20,7 @@ export default function Hero() {
           <p className="hero-sub">{t('hero.sub')}</p>
           <div className="ctas">
             <a className="btn primary" href="#projects">{t('hero.cta.projects')} →</a>
-            <a className="btn" href={PROFILE.cv} download="Musa_Bugra_Demir_CV.pdf">{t('hero.cta.cv')} <small>.pdf</small></a>
+            <CvLink className="btn">{t('hero.cta.cv')} <small>.pdf</small></CvLink>
             <a className="btn" href={PROFILE.github} target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </div>

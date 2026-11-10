@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PROFILE } from '../data/content';
-import { Txt } from './Atoms';
+import { CvLink, Txt } from './Atoms';
 
 export default function Contact() {
   const { t } = useTranslation();
@@ -28,7 +28,8 @@ export default function Contact() {
         <div className="ctas">
           <a className="btn" href={PROFILE.github} target="_blank" rel="noreferrer">GitHub ↗</a>
           <a className="btn" href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a className="btn" href={PROFILE.cv} download="Musa_Bugra_Demir_CV.pdf">CV <small>.pdf</small> ↓</a>
+          <CvLink className="btn" lang="tr">{t('contact.cvTr')} ↓</CvLink>
+          <CvLink className="btn" lang="en">{t('contact.cvEn')} ↓</CvLink>
         </div>
       </section>
       <footer className="footer label">

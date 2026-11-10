@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PROFILE } from '../data/content';
+import { CvLink } from './Atoms';
 
 const SECTIONS = ['projects', 'games', 'experience', 'achievements', 'about', 'contact'];
 
@@ -43,7 +43,7 @@ export default function Navbar({ onHome }) {
           <button type="button" className="btn-sm lang" onClick={() => i18n.changeLanguage(lang === 'tr' ? 'en' : 'tr')} aria-label={t('nav.lang')}>
             {lang === 'tr' ? <><b>TR</b> / EN</> : <>TR / <b>EN</b></>}
           </button>
-          <a className="btn-sm solid" href={PROFILE.cv} download="Musa_Bugra_Demir_CV.pdf">CV ↓</a>
+          <CvLink className="btn-sm solid">CV ↓</CvLink>
           <button type="button" className="btn-sm menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={t('nav.menu')}>
             <svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true">
               <path d={open ? 'M2 2 L14 12 M14 2 L2 12' : 'M0 2 H16 M0 7 H16 M0 12 H16'} stroke="currentColor" strokeWidth="1.6" />

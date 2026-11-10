@@ -1,5 +1,7 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { useL } from '../i18n';
+import { PROFILE } from '../data/content';
 
 // Renders a content value; TODO(...) values show as a visible placeholder.
 export function Txt({ v }) {
@@ -58,4 +60,12 @@ export function Flow({ rows, label, logo, logoAlt = '' }) {
       ))}
     </div>
   );
+}
+
+// Download link for the CV; `lang` forces a language, otherwise the current UI language is used.
+export function CvLink({ lang, className, children }) {
+  const { i18n } = useTranslation();
+  const key = lang || (i18n.language === 'en' ? 'en' : 'tr');
+  const cv = PROFILE.cv[key];
+  return <a className={className} href={cv.href} download={cv.file} hrefLang={key}>{children}</a>;
 }
