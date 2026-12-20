@@ -18,7 +18,7 @@ export const PROFILE = {
     en: { href: './assets/cvmusabugrademir.pdf', file: 'Musa_Bugra_Demir_CV_EN.pdf' },
   },
   portrait: './assets/pp.webp',
-  updated: t('Kasım 2026', 'November 2026'),
+  updated: t('Aralık 2026', 'December 2026'),
 };
 
 export const PROOF = [
